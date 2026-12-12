@@ -35,13 +35,13 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. Module 1: This application answers the doubts of users too, hence it has a chat page. the agent (gemini api key is used) answers the questions,
-2 hence the architecture of this application is in such a layered way. .
+1.Module 1: This application answers the doubts of users too, hence it has a chat page. the agent (gemini api key is used) answers the questions, hence the architecture of this application is in such a layered way. 
+2. Module 2: The rule ID was cited and the code removes a made-up rule ID so we know exactly where the answer comes from and that is right.
 3.
-4.
-5. Module 1: When the model's API fails or limits us, it tries 3 times with exponential backoff, displays appropraite message, and in case ddos attack is identified, we can fix this error by switching to our mobile data hotspot.
-6. Module 1: The input message goes to the model so it can process and answer it. the user's role doesnt go to the model yet so it doesnt care who is asking the question. the keys never go into the model. 
-7.
-8. Model 1: Cost is calculated from real token counts and each token costs a small amount 
- of money. complex and long queries may require more time, hence slower.  
-Module 1: I took a boiler plate code, added my keys (gemini and langsmith) and then i wrote the code and test cases so that it takes the question of the user and gemini model returns the answer, and the test cases handle different scenarios for example- what will happen if the gemini response fails/times out etc. 
+4.Module 1: When the model's API fails or limits us, it tries 3 times with exponential backoff, displays appropraite message, and in case ddos attack is identified, we can fix this error by switching to our mobile data hotspot.
+5.Module 1: The input message goes to the model so it can process and answer it. the user's role doesnt go to the model yet so it doesnt care who is asking the question. the keys never go into the model.
+6.Module2: ChromaDB uses cosine similarity to compare embedding vectors, finding handbook rules closest in meaning to the question.
+7.Module 1: Cost is calculated from real token counts and each token costs a small amount of money. complex and long queries may require more time, hence slower.
+Module 2: One answer costs about 700-800 tokens and takes 1.5-2 seconds.
+8.Module 1: I took a boiler plate code, added my keys (gemini and langsmith) and then i wrote the code and test cases so that it takes the question of the user and gemini model returns the answer, and the test cases handle different scenarios for example- what will happen if the gemini response fails/times out etc.
+Module 2: Built three functions following G.U.I.D.E, requirements first, then execution plan, code generation plan, implementation, and tests; Git tag: "Module 2: answers from the handbook".
