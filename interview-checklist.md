@@ -35,11 +35,12 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
+1. Module 1: This application answers the doubts of users too, hence it has a chat page. the agent (gemini api key is used) answers the questions,
+2 hence the architecture of this application is in such a layered way. .
 3.
 4.
-5.
-6.
+5. Module 1: When the model's API fails or limits us, it tries 3 times with exponential backoff, displays appropraite message, and in case ddos attack is identified, we can fix this error by switching to our mobile data hotspot.
+6. Module 1: The input message goes to the model so it can process and answer it. the user's role doesnt go to the model yet so it doesnt care who is asking the question. the keys never go into the model. 
 7.
-8.
+8. Model 1: Cost is calculated from real token counts and each token costs a small amount 
+ of money. complex and long queries may require more time, hence slower. weModule 1: I took a boiler plate code, added my keys (gemini and langsmith) and then i wrote the code and test cases so that it takes the question of the user and gemini model returns the answer, and the test cases handle different scenarios for example- what will happen if the gemini response fails/times out etc. 
