@@ -39,10 +39,13 @@ For each question, write two or three sentences in your own words, with one real
 
 Module 3a: The chat page sends messages to handle() in handler.py, which connects to the MCP server where the tools live. The tools are separate because they need their own process to run safely. I wouldn't add conversation memory yet because each message is independent for now.
 
+Module 3b: handler.py calls guard refusal function first to block questions about other employees' IDs before the AI sees them. Then it calls the langgraph that loops between asking Gemini and calling tools until the answer is ready.
+
 2. Module 2: The rule ID was cited and the code removes a made-up rule ID so we know exactly where the answer comes from and that is right.
 
 3. Module 3a: The get_my_expense_claims tool takes no employee id parameter, it only reads from the asker id in the request. The model can't ask for another employee's data because there is no parameter to pass an ID into.
 
+Module 3b: The guard refuses any message with another employee's ID before any AI call happens - this is in code, so the model can't be talked out of it. The agent also stops after 4 AI calls max, preventing loops that waste money.
 
 4.Module 1: When the model's API fails or limits us, it tries 3 times with exponential backoff, displays appropraite message, and in case ddos attack is identified, we can fix this error by switching to our mobile data hotspot.
 
@@ -52,15 +55,22 @@ Module 3a: Only the employee's question text goes to Gemini. Keys stay in .env a
 
 6.Module2: ChromaDB uses cosine similarity to compare embedding vectors, finding handbook rules closest in meaning to the question.
 
+Module 3b: LangGraph is the core, it's a state machine where nodes update state and edges route between them. The state dict holds the conversation list, counters, and results.
+
 7.Module 1: Cost is calculated from real token counts and each token costs a small amount of money. complex and long queries may require more time, hence slower.
 
 Module 2: One answer costs about 700-800 tokens and takes 1.5-2 seconds.
 
 Module 3a: One answer uses around 500-2000 tokens and takes 4-6 seconds. The handbook search is fast (1 second) but the Gemini API calls add latency. Cost depends on input/output tokens shown in the response.
 
+Module 3b: Makes 2 AI calls for most questions, so around 1200-1900 tokens and 4-6 seconds total. The test with "my last claim" shows 1181 tokens across 2 calls.
+
 8.Module 1: I took a boiler plate code, added my keys (gemini and langsmith) and then i wrote the code and test cases so that it takes the question of the user and gemini model returns the answer, and the test cases handle different scenarios for example- what will happen if the gemini response fails/times out etc.
 
 Module 2: Built three functions following G.U.I.D.E, requirements first, then execution plan, code generation plan, implementation, and tests; Git tag: "Module 2: answers from the handbook".
 
 Module 3a: Built the get_my_expense_claims tool that reads expense_claims and returns only the asker's claims. I followed GUIDE workflow: wrote requirements first, then execution plan, then code.
+
+Module 3b: Built guard.py with regex to catch staff IDs case-insensitively, and a LangGraph StateGraph also. I followed GUIDE: answered questions, wrote requirements and execution plan, got approval, then built the code with checkboxes.
+
 
