@@ -36,12 +36,31 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.Module 1: This application answers the doubts of users too, hence it has a chat page. the agent (gemini api key is used) answers the questions, hence the architecture of this application is in such a layered way. 
+
+Module 3a: The chat page sends messages to handle() in handler.py, which connects to the MCP server where the tools live. The tools are separate because they need their own process to run safely. I wouldn't add conversation memory yet because each message is independent for now.
+
 2. Module 2: The rule ID was cited and the code removes a made-up rule ID so we know exactly where the answer comes from and that is right.
-3.
+
+3. Module 3a: The get_my_expense_claims tool takes no employee id parameter, it only reads from the asker id in the request. The model can't ask for another employee's data because there is no parameter to pass an ID into.
+
+
 4.Module 1: When the model's API fails or limits us, it tries 3 times with exponential backoff, displays appropraite message, and in case ddos attack is identified, we can fix this error by switching to our mobile data hotspot.
+
 5.Module 1: The input message goes to the model so it can process and answer it. the user's role doesnt go to the model yet so it doesnt care who is asking the question. the keys never go into the model.
+
+Module 3a: Only the employee's question text goes to Gemini. Keys stay in .env and never get sent. The asker_id goes to the MCP tool, so the model never sees who is asking, it just gets back the right data.
+
 6.Module2: ChromaDB uses cosine similarity to compare embedding vectors, finding handbook rules closest in meaning to the question.
+
 7.Module 1: Cost is calculated from real token counts and each token costs a small amount of money. complex and long queries may require more time, hence slower.
+
 Module 2: One answer costs about 700-800 tokens and takes 1.5-2 seconds.
+
+Module 3a: One answer uses around 500-2000 tokens and takes 4-6 seconds. The handbook search is fast (1 second) but the Gemini API calls add latency. Cost depends on input/output tokens shown in the response.
+
 8.Module 1: I took a boiler plate code, added my keys (gemini and langsmith) and then i wrote the code and test cases so that it takes the question of the user and gemini model returns the answer, and the test cases handle different scenarios for example- what will happen if the gemini response fails/times out etc.
+
 Module 2: Built three functions following G.U.I.D.E, requirements first, then execution plan, code generation plan, implementation, and tests; Git tag: "Module 2: answers from the handbook".
+
+Module 3a: Built the get_my_expense_claims tool that reads expense_claims and returns only the asker's claims. I followed GUIDE workflow: wrote requirements first, then execution plan, then code.
+
