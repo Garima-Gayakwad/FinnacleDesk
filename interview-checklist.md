@@ -49,6 +49,8 @@ Module 3b: The guard refuses any message with another employee's ID before any A
 
 Module 4: The decide claim function can't call AI, read files or access the database. Everything it needs comes in as arguments, so there's no way for it to do those things even if it wanted to.
 
+Module 5: No one can forge approval links because each token has an HMAC signature that only the server can create with its secret key. If someone changes even one character in the link, the signature won't match and it returns invalid.
+
 4.Module 1: When the model's API fails or limits us, it tries 3 times with exponential backoff, displays appropraite message, and in case ddos attack is identified, we can fix this error by switching to our mobile data hotspot.
 
 5.Module 1: The input message goes to the model so it can process and answer it. the user's role doesnt go to the model yet so it doesnt care who is asking the question. the keys never go into the model.
@@ -60,6 +62,8 @@ Module 3a: Only the employee's question text goes to Gemini. Keys stay in .env a
 Module 3b: LangGraph is the core, it's a state machine where nodes update state and edges route between them. The state dict holds the conversation list, counters, and results.
 
 Module 4: A set of vendor, date tuples for duplicate checking. I normalize vendors to lowercase with single spaces so "CAFE AROMA" matches "Cafe Aroma".
+
+Module 5: The token uses hmac-sha256, which combines the claim id, decision, and expiry with a secret key to create a signature that can't be faked.
 
 7.Module 1: Cost is calculated from real token counts and each token costs a small amount of money. complex and long queries may require more time, hence slower.
 
@@ -80,5 +84,7 @@ Module 3a: Built the get_my_expense_claims tool that reads expense_claims and re
 Module 3b: Built guard.py with regex to catch staff IDs case-insensitively, and a LangGraph StateGraph also. I followed GUIDE: answered questions, wrote requirements and execution plan, got approval, then built the code with checkboxes.
 
 Module 4: Built decide claim function in claim_rules.py that checks meal limit by grade, 30-day deadline, and duplicates. Followed G.U.I.D.E. workflow: wrote requirements and plans first, then coded with all checks passing before committing. Only changed one file.
+
+Module 5: Built four functions in links.py that create and validate signed tokens using hmac-sha256, and record decisions. All 9 tests passed, plus 59 total tests still passing.
 
 
