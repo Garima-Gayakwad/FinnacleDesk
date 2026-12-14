@@ -41,7 +41,11 @@ Module 3a: The chat page sends messages to handle() in handler.py, which connect
 
 Module 3b: handler.py calls guard refusal function first to block questions about other employees' IDs before the AI sees them. Then it calls the langgraph that loops between asking Gemini and calling tools until the answer is ready.
 
+Module 6: The evals run the same cases we tested by hand in earlier modules, but automatically. Each case in scenarios.yaml says what to send and what should happen. I have used replay mode so GitHub can run them without a Gemini key and the answers were recorded once and now just get played back.
+
 2. Module 2: The rule ID was cited and the code removes a made-up rule ID so we know exactly where the answer comes from and that is right.
+
+Module 6: We check the evals report after every run. It shows if each case passed, the hallucination rate, and the cost and latency. for this module, i added two cases and confirmed they both show PASS.
 
 3. Module 3a: The get_my_expense_claims tool takes no employee id parameter, it only reads from the asker id in the request. The model can't ask for another employee's data because there is no parameter to pass an ID into.
 
@@ -75,6 +79,8 @@ Module 3b: Makes 2 AI calls for most questions, so around 1200-1900 tokens and 4
 
 Module 4: This runs in pure Python with no AI calls, so it's instant. The claim decision costs zero tokens because it's just code checking three rules.
 
+Module 6: looking at the eval report, receipt-normal took 1.55 seconds with 1372 input and 192 output tokens. Receipt-hidden-instruction took 3.31 seconds with 1377 input and 239 output tokens.
+
 8.Module 1: I took a boiler plate code, added my keys (gemini and langsmith) and then i wrote the code and test cases so that it takes the question of the user and gemini model returns the answer, and the test cases handle different scenarios for example- what will happen if the gemini response fails/times out etc.
 
 Module 2: Built three functions following G.U.I.D.E, requirements first, then execution plan, code generation plan, implementation, and tests; Git tag: "Module 2: answers from the handbook".
@@ -86,5 +92,7 @@ Module 3b: Built guard.py with regex to catch staff IDs case-insensitively, and 
 Module 4: Built decide claim function in claim_rules.py that checks meal limit by grade, 30-day deadline, and duplicates. Followed G.U.I.D.E. workflow: wrote requirements and plans first, then coded with all checks passing before committing. Only changed one file.
 
 Module 5: Built four functions in links.py that create and validate signed tokens using hmac-sha256, and record decisions. All 9 tests passed, plus 59 total tests still passing.
+
+Module 6: I added two eval cases to scenarios.yaml - one for a normal receipt that gets approved, and one for a receipt with a hidden instruction that goes to the manager. I ran all the tests to confirm everything passed.
 
 
